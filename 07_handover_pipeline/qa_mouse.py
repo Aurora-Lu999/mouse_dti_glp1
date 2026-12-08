@@ -23,7 +23,7 @@ try:
 except Exception as ex: flag(False, 'head orientation could not be computed (%s)' % ex)
 # tensor
 mf = fa[mask]; flag((mf == 0).mean() < 0.10, 'share of mask voxels with FA == 0: %.3f (our mice < 0.08 in labels)' % (mf == 0).mean())
-print('INFO mean FA in mask %.3f, share of mask voxels with FA > 0.2: %.2f (GLP-1 0.27-0.63, controls 0.59-0.85)' % (mf.mean(), (mf > 0.2).mean()))
+print('INFO mean FA in mask %.3f, share of mask voxels with FA > 0.2: %.2f (tensor-fit mask; our 23 GLP-1 mice 0.61-0.90, 34 controls 0.59-0.85)' % (mf.mean(), (mf > 0.2).mean()))
 # principal direction share along image j
 sel = mask & (fa > 0.2); jshare = (np.argmax(np.abs(v1[sel]), axis=1) == 1).mean() if sel.any() else float('nan')
 print('INFO share of voxels (FA > 0.2) with principal direction along image j: %.2f (our mice 0.24-0.79; high values go with a bluish colour FA)' % jshare)

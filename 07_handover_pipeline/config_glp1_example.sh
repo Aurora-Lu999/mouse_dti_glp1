@@ -1,0 +1,11 @@
+# Config for run_mouse.sh, GLP-1 cohort (paths as on our server; edit for your own data). ${M} = mouse id.
+ROOT=/mnt/newStor/paros/paros_WORK/aurora
+OUT_ROOT=$ROOT/eddy_ysign_test/pipeline_out_glp1
+SHIFT_PY=$ROOT/eddy_ysign_test/eddy2_sc.py
+IN_DIR_PATTERN='$ROOT/eddy_ysign_test/glp1_check/${M}/eddy'                                   # deg.nii.gz, mask.nii.gz, grad_orig.b
+T2_PATTERN='/mnt/newStor/paros/paros_WORK/skull_stripping/GLP1_T2s/${M}_T2.nii.gz'
+LAB_PATTERN='$ROOT/eddy_ysign_test/glp1_labeling/${M}/${M}_labels_native.nii.gz'              # atlas labels in T2 space (B25123002 and B25123005 have their own label files)
+YFLIP=1
+NTHREADS=8
+NTRACK=100000
+PY=/home/aurora/.conda/envs/aurora_ants/bin/python
