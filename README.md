@@ -9,6 +9,8 @@ Scripts used for in-vivo mouse DTI (Bruker DtiEpi, 128 x 96 x 64, 34 volumes, b 
 4. `04_tractography`: CSD, iFOD2, 100k streamlines, cutoff 0.1, length 0.5-80 mm, `tck2connectome -symmetric -zero_diagonal -assignment_radial_search 1`.
 5. `05_colour_fa`: tensor fit with the chosen table, colour FA, principal-direction shares.
 6. `06_analysis`: homotopic and interhemispheric connectome shares, group comparisons, covariate checks.
+7. `07_handover_pipeline`: one-mouse script (`run_mouse.sh <mouse> <config.sh>`) from denoised DWI to connectome with automatic QA; tested on one control mouse against our earlier run of the same mouse (not yet on a GLP-1 mouse or a new cohort).
+8. `08_single_connection`: streamlines of one region pair (from the whole-brain tractogram, or by ROI-targeted tractography) and eye checks of the label positions.
 
 Homotopic share = sum of m[i, i+166] over the 166 region pairs / sum of the upper triangle of the 332 x 332 matrix.
 
@@ -17,10 +19,12 @@ Homotopic share = sum of m[i, i+166] over the 166 region pairs / sum of the uppe
 - `03_labels/glp1_label_fix.sh` adds the strides fix, but still fails on 2 of 23 mice (label coverage of the mask 0.62 and 0.69). Two mice needed their own registration (scripts not included). Always check label coverage for every mouse (`cov2.py`, `label_all_chk.py`).
 - The labels used for the homotopic / interhemispheric analysis come from `glp1_conn3.sh` / `conn_v4new.sh`. They write `b0_v3` with `mrconvert` and no strides option (unlike `glp1_label_fix.sh`, which forces the T2's strides); the strides of `b0_v3` were checked to equal the T2's (-1 -2 3) in every mouse, and label coverage of the mask was checked for all mice.
 - Test / exploratory scripts (3-mouse shear-reorientation test): `gradcheck_shear.sh`, `shear_tab.py`, `glp1_tract_shear.sh`, `homo_shear.py`.
-- Atlas-to-T2 registration scripts (ANTs) are not included.
+- Atlas-to-T2 registration scripts (ANTs) are not included; `07_handover_pipeline/run_mouse.sh` expects the atlas labels in T2 space as an input.
+- `07_handover_pipeline`: the y flip (`YFLIP=1`) is validated for this scanner and protocol only; the QA reference ranges come from our 57 mice and the WARN thresholds are guesses.
+- `mrview` A/P/S/I letters do not describe the anatomy of our images (see `08_single_connection/README.md`).
 
 ## Requirements
 MRtrix3, FSL, ANTs (Python), Python 3 with numpy, scipy, nibabel, matplotlib.
 
 ## Figures
-The colour FA images in our slides were made in `mrview` from the outputs of `05_colour_fa/fa_sc.sh` (colour FA = V1 x FA x 2.5, capped at 1). The tractography images (original vs y flip) use a b0 underlay and the 100k tractograms from `04_tractography/glp1_tract_sc.sh`; they were rendered with `mrview` command-line options on a local machine (the figure scripts are not included).
+The colour FA images in our slides were made in `mrview` from the outputs of `05_colour_fa/fa_sc.sh` (colour FA = V1 x FA x 2.5, capped at 1). The tractography images (original vs y flip) use a b0 underlay and the 100k tractograms from `04_tractography/glp1_tract_sc.sh`; they were rendered with `mrview` command-line options on a local machine (the figure scripts are not included). The single-connection picture (`08_single_connection`) was also made by hand in `mrview`: sagittal plane, tractography slab 5 mm, white streamlines, regions shown as silhouettes along the left-right axis, 400 of the 2000 streamlines trimmed to the section between seed and target (display only); the display settings are not scripted, so record them for every figure.
