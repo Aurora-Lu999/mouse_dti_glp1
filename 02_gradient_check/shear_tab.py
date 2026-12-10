@@ -5,8 +5,7 @@ C = np.array([float(r['C_k']) for r in rows]); G = np.array([[float(r['gx']), fl
 T = [l.split() for l in open('eddy_sc/%s/grad_orig.b' % S) if l.strip() and not l.startswith('#') and len(l.split()) >= 4]
 T = np.array(T, dtype=float); assert len(T) == len(rows) == 34, (len(T), len(rows))
 print(S, 'table vs shifts.csv max diff (raw / y-flipped):', np.abs(T[:, :3] - G).max().round(4), np.abs(T[:, :3] * [1, -1, 1] - G).max().round(4))
-subprocess.run(['mrconvert', '-force', '-quiet', 'glp1_check/%s/mask.mif' % S, '/tmp/m_%s.nii.gz' % S], check=True)
-m = nib.load('/tmp/m_%s.nii.gz' % S).get_fdata() > 0
+m = nib.load('glp1_check/%s/eddy/mask.nii.gz' % S).get_fdata() > 0   # tensor-fit mask; only its z range (hk) is used here
 ks = np.where(m.any(axis=(0, 1)))[0]; hk = (ks.max() - ks.min()) / 2.0
 F = T[:, :3] * [1, -1, 1]
 full = F.copy(); rot = F.copy(); ang = []

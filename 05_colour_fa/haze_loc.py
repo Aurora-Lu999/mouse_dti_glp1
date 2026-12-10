@@ -5,8 +5,7 @@ import os
 for S in sorted(d for d in os.listdir('eddy_sc') if os.path.exists('fa_check/%s/V1_sc.nii.gz' % d)):
     fa = nib.load('fa_check/%s/FA_sc.nii.gz' % S).get_fdata()
     v1 = nib.load('fa_check/%s/V1_sc.nii.gz' % S).get_fdata()
-    subprocess.run(['mrconvert', '-force', '-quiet', 'glp1_check/%s/mask.mif' % S, '/tmp/m_%s.nii.gz' % S], check=True)
-    m = nib.load('/tmp/m_%s.nii.gz' % S).get_fdata() > 0
+    m = nib.load('glp1_check/%s/eddy/mask.nii.gz' % S).get_fdata() > 0   # tensor-fit mask in the same voxel order as FA (mask.mif converted without -strides is in a different voxel order)
     assert fa.shape == m.shape and v1.shape[:3] == m.shape, (fa.shape, v1.shape, m.shape)
     sel = m & (fa > 0.2)
     alongj = np.argmax(np.abs(v1), axis=3) == 1

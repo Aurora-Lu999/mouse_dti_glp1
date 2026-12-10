@@ -6,8 +6,7 @@ ks = [20, 26, 32, 38, 44]
 fig, ax = plt.subplots(len(mice), len(ks), figsize=(10, 1.5 * len(mice)))
 for r, S in enumerate(mice):
     fa = nib.load('fa_check/%s/FA_sc.nii.gz' % S).get_fdata(); v1 = np.abs(nib.load('fa_check/%s/V1_sc.nii.gz' % S).get_fdata())
-    subprocess.run(['mrconvert', '-force', '-quiet', 'glp1_check/%s/mask.mif' % S, '/tmp/m_%s.nii.gz' % S], check=True)
-    m = nib.load('/tmp/m_%s.nii.gz' % S).get_fdata() > 0
+    m = nib.load('glp1_check/%s/eddy/mask.nii.gz' % S).get_fdata() > 0   # tensor-fit mask in the same voxel order as FA (mask.mif converted without -strides is in a different voxel order)
     c = np.clip(v1[..., [0, 2, 1]] * fa[..., None] * 2.5, 0, 1) * m[..., None]
     for col, k in enumerate(ks):
         a = ax[r, col]; a.imshow(np.transpose(c[::-1, ::-1, k, :], (1, 0, 2)), origin='lower'); a.axis('off'); a.set_xlim(15, 115); a.set_ylim(5, 80)
